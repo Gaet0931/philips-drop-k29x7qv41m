@@ -39,10 +39,53 @@ def notify(title, message, click=None):
     )
 
 
-def fetch_products(url):
+def extract(html):
+    return set(PRODUCT_RE.findall(html))
+
+
+def fetch_plain(url):
     r = requests.get(url, headers=HEADERS, timeout=30)
-    r.raise_for_status()
-    return set(PRODUCT_RE.findall(r.text))
+    title = re.search(r"<title>(.*?)</title>", r.text, re.S)
+    print(
+        f"[plain] status={r.status_code} bytes={len(r.text)} "
+        f"title={title.group(1).strip()[:80] if title else None}"
+    )
+    found = extract(r.text)
+    if not found:
+        print("[plain] body start:", r.text[:300].replace("\n", " "))
+    return found
+
+
+def fetch_browser(url):
+    """Fallback: load the page in headless Chromium so JavaScript runs."""
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        ctx = browser.new_context(
+            user_agent=HEADERS["User-Agent"], locale="fr-FR"
+        )
+        page = ctx.new_page()
+        page.goto(url, wait_until="domcontentloaded", timeout=60000)
+        try:
+            page.wait_for_selector('a[href*="/fr/fr/p/"]', timeout=25000)
+        except Exception:
+            print("[browser] no product links appeared within 25s")
+        html = page.content()
+        print(f"[browser] title={page.title()[:80]!r} bytes={len(html)}")
+        browser.close()
+    return extract(html)
+
+
+def fetch_products(url):
+    try:
+        found = fetch_plain(url)
+        if found:
+            return found
+    except Exception as e:
+        print(f"[plain] failed: {e}")
+    print("[info] plain request found nothing, trying headless browser")
+    return fetch_browser(url)
 
 
 def main():
