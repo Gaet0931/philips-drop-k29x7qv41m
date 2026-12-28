@@ -9,17 +9,49 @@
     "EP5549_70"
   ],
   "https://www.home-appliances.philips/fr/fr/search/reconditionn%C3%A9": [
+    "AIS6020_70R1",
+    "AMF765_10R1",
+    "BAR311_00R1",
+    "BAR311_60R1",
+    "DST8050_20R1",
+    "FC9331_09R1",
+    "FC9745_09R1",
     "GC558_30R1",
+    "GC6840_20R1",
+    "GC6842_30R1",
+    "GC7840_20R1",
+    "GC7842_40R1",
     "GC7844_20R1",
     "GC7846_80R1",
+    "HD9257_80R1",
+    "HD9257_88R1",
     "HD9270_93R1",
     "HD9280_60R1",
     "HD9280_90R1",
+    "HD9280_91R1",
     "HD9334_20R1",
     "HR1388_80R1",
+    "HR1889_70R1",
+    "HR1921_20R1",
+    "HR3752_00R1",
+    "HR3770_10R1",
+    "NA150_00R1",
+    "NA352_04R1",
     "PSG2000_20R1",
+    "XB9154_09R1",
+    "XC2012_01R1",
+    "XD6142_12R1",
     "XU2000_20R1",
     "XU2100_20R1",
-    "XW3193_11R1"
-  ]
+    "XU7000_01R1",
+    "XU7100_01R1",
+    "XU7100_02R1",
+    "XU9100_10R1",
+    "XW3193_11R1",
+    "XW7110_01R1"
+  ],
+  "__counts__": {
+    "https://www.home-appliances.philips/fr/fr/search/5500": 7,
+    "https://www.home-appliances.philips/fr/fr/search/reconditionn%C3%A9": 40
+  }
 }
